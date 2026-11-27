@@ -60,4 +60,6 @@ dependencies {
     ksp(libs.hilt.compiler)
 
     implementation(libs.play.services.location)
+
+    implementation(libs.androidx.hilt.navigation.compose)
 }

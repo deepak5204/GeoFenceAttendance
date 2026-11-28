@@ -1,6 +1,5 @@
 package com.example.geofenceattendance.receiver
 
-
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -14,22 +13,54 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
 
         val event = GeofencingEvent.fromIntent(intent)
 
-        if (event == null || event.hasError()) {
-            Log.e("GeoAttend", "Geofencing event error")
+        if (event == null) {
+            Log.e("GeoAttend", "Geofencing event is null")
             return
         }
 
-        val transition = event.geofenceTransition
+        if (event.hasError()) {
+            Log.e(
+                "GeoAttend",
+                "Geofencing error: ${event.errorCode}"
+            )
+            return
+        }
 
-        when (transition) {
-            Geofence.GEOFENCE_TRANSITION_ENTER ->
+        Log.d(
+            "GeoAttend",
+            "Transition received: ${event.geofenceTransition}"
+        )
+
+        Log.d(
+            "GeoAttend",
+            "Triggered geofences: ${event.triggeringGeofences?.map { it.requestId }}"
+        )
+
+        when (event.geofenceTransition) {
+
+            Geofence.GEOFENCE_TRANSITION_ENTER -> {
                 Log.d("GeoAttend", "Entered geofence")
 
-            Geofence.GEOFENCE_TRANSITION_EXIT ->
+                GeofenceNotificationHelper.showNotification(
+                    context,
+                    "Attendance Area",
+                    "You have entered your workplace area.",
+                    1001
+                )
+            }
+
+            Geofence.GEOFENCE_TRANSITION_EXIT -> {
                 Log.d("GeoAttend", "Exited geofence")
 
-            else ->
-                Log.d("GeoAttend", "Unknown geofence transition")
+                GeofenceNotificationHelper.showNotification(
+                    context,
+                    "Attendance Area",
+                    "You have left your workplace area.",
+                    1002
+                )
+            }
+
+            else -> Log.d("GeoAttend", "Unknown transition")
         }
     }
 }

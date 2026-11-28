@@ -130,6 +130,7 @@ class LocationViewModel @Inject constructor(
                 Geofence.GEOFENCE_TRANSITION_ENTER or
                         Geofence.GEOFENCE_TRANSITION_EXIT
             )
+            .setNotificationResponsiveness(5000)
             .setExpirationDuration(Geofence.NEVER_EXPIRE)
             .build()
 

@@ -95,6 +95,26 @@ fun LocationScreen(
             Text("Get Current Location")
         }
 
+
+        Button(
+            onClick = {
+                val latitude = locationState.latitude
+                val longitude = locationState.longitude
+
+                if (latitude != null && longitude != null) {
+                    viewModel.registerGeofence(latitude, longitude)
+                }
+            },
+            enabled = locationState.latitude != null &&
+                    locationState.longitude != null
+        ) {
+            Text("Register Geofence")
+        }
+
+        locationState.geofenceStatus?.let {
+            Text(it)
+        }
+
         if (locationState.isLoading) {
             CircularProgressIndicator()
         }

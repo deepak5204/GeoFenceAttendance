@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -265,19 +267,24 @@ fun LocationScreen(
 
                     Button(
                         modifier = Modifier.fillMaxWidth(),
-                        enabled = !locationState.isLoading && permissionStatus != LocationPermissionStatus.DENIED,
+                        enabled = !locationState.isLoading &&
+                                permissionStatus != LocationPermissionStatus.DENIED,
                         onClick = {
                             viewModel.fetchCurrentLocation()
-                        }) {
+                        }
+                    ) {
                         if (locationState.isLoading) {
                             CircularProgressIndicator(
-                                modifier = Modifier.height(18.dp), strokeWidth = 2.dp
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.onPrimary
                             )
-                            Spacer(Modifier.padding(start = 8.dp))
+
+                            Spacer(modifier = Modifier.width(8.dp))
                         }
 
                         Text(
-                            if (locationState.isLoading) {
+                            text = if (locationState.isLoading) {
                                 "Fetching location..."
                             } else {
                                 "Refresh location"

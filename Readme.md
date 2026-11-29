@@ -12,9 +12,9 @@ Built with Kotlin and modern Android technologies.
 
 The following screenshots showcase the application's user interface and primary functionality.
 
-|                Home / Location Screen                |                       Attendance History                       |
-|:----------------------------------------------------:|:--------------------------------------------------------------:|
-| ![Home Screen](screenshots/location_permission.jpeg) | ![Attendance History](docs/screenshots/attendance_history.png) |
+|                Home / Location Screen                |                     Attendance History                     |
+|:----------------------------------------------------:|:----------------------------------------------------------:|
+| ![Home Screen](screenshots/location_permission.jpeg) | ![Attendance History](screenshots/attendance_history.jpeg) |
 
 |                     Location Permission                      |                             Notification                             |
 |:------------------------------------------------------------:|:--------------------------------------------------------------------:|

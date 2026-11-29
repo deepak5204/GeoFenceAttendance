@@ -19,11 +19,8 @@ object DatabaseModule {
     @Singleton
     fun provideAttendanceDatabase(@ApplicationContext context: Context): AttendanceDatabase {
         return Room.databaseBuilder(
-            context,
-            AttendanceDatabase::class.java,
-            "geoAttendance_database"
-        )
-            .build()
+            context, AttendanceDatabase::class.java, "geoAttendance_database"
+        ).build()
     }
 
     @Provides
@@ -31,6 +28,6 @@ object DatabaseModule {
     fun provideAttendanceDao(
         database: AttendanceDatabase
     ): AttendanceDao {
-      return database.attendanceDao()
+        return database.attendanceDao()
     }
 }

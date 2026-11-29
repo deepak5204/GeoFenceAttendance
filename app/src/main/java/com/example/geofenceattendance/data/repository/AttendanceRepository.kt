@@ -12,9 +12,7 @@ class AttendanceRepository @Inject constructor(
 ) {
 
     suspend fun saveAttendance(
-        eventType: String,
-        latitude: Double?,
-        longitude: Double?
+        eventType: String, latitude: Double?, longitude: Double?
     ) {
         val attendance = AttendanceEntity(
             eventType = eventType,

@@ -25,7 +25,7 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
         val event = GeofencingEvent.fromIntent(intent)
 
         if (event == null || event.hasError()) {
-            Log.e("GeoAttend", "Invalid geofencing event")
+            Log.e("Geofence Attendance", "Invalid geofencing event")
             return
         }
 
@@ -37,7 +37,7 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
             Geofence.GEOFENCE_TRANSITION_EXIT -> "EXIT"
 
             else -> {
-                Log.d("GeoAttend", "Unknown transition")
+                Log.d("Geofence Attendance", "Unknown transition")
                 return
             }
         }
@@ -46,7 +46,7 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
         val location = event.triggeringLocation
 
         if (location == null) {
-            Log.e("GeoAttend", "Triggering location unavailable")
+            Log.e("Geofence Attendance", "Triggering location unavailable")
             return
         }
 
@@ -69,20 +69,18 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
         val pendingResult = goAsync()
 
         CoroutineScope(Dispatchers.IO).launch {
-            try{
+            try {
                 attendanceRepository.saveAttendance(
                     eventType = eventType,
                     latitude = location.latitude,
                     longitude = location.longitude
                 )
 
-                Log.d("GeoAttend", "$eventType attendance saved")
+                Log.d("Geofence Attendance", "$eventType attendance saved")
 
             } catch (exception: Exception) {
                 Log.e(
-                    "GeoAttend",
-                    "Failed to save attendance",
-                    exception
+                    "Geofence Attendance", "Failed to save attendance", exception
                 )
             } finally {
                 pendingResult.finish()

@@ -147,7 +147,7 @@ fun LocationScreen(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "GeoAttend", style = MaterialTheme.typography.headlineMedium
+                    text = "Geofence Attendance", style = MaterialTheme.typography.headlineMedium
                 )
 
                 Text(
@@ -267,12 +267,10 @@ fun LocationScreen(
 
                     Button(
                         modifier = Modifier.fillMaxWidth(),
-                        enabled = !locationState.isLoading &&
-                                permissionStatus != LocationPermissionStatus.DENIED,
+                        enabled = !locationState.isLoading && permissionStatus != LocationPermissionStatus.DENIED,
                         onClick = {
                             viewModel.fetchCurrentLocation()
-                        }
-                    ) {
+                        }) {
                         if (locationState.isLoading) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(18.dp),
@@ -397,7 +395,7 @@ fun LocationScreen(
             Text("Background location access")
         }, text = {
             Text(
-                "GeoAttend needs background location access to " + "detect when you enter or leave your workplace " + "even when the app is not open."
+                "Geofence Attendance needs background location access to " + "detect when you enter or leave your workplace " + "even when the app is not open."
             )
         }, confirmButton = {
             TextButton(

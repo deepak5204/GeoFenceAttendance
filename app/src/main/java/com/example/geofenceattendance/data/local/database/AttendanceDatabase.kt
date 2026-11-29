@@ -7,6 +7,6 @@ import com.example.geofenceattendance.data.local.entity.AttendanceEntity
 
 @Database(entities = [AttendanceEntity::class], version = 1, exportSchema = false)
 
-abstract class AttendanceDatabase : RoomDatabase(){
+abstract class AttendanceDatabase : RoomDatabase() {
     abstract fun attendanceDao(): AttendanceDao
 }

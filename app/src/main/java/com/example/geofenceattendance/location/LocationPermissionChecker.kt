@@ -8,25 +8,23 @@ import androidx.core.content.ContextCompat
 
 fun hasFineLocationPermission(context: Context): Boolean {
     val result = ContextCompat.checkSelfPermission(
-        context,
-        Manifest.permission.ACCESS_FINE_LOCATION
+        context, Manifest.permission.ACCESS_FINE_LOCATION
     )
 
     return result == PackageManager.PERMISSION_GRANTED
 }
 
-fun hasCoarseLocationPermission(context: Context): Boolean{
+fun hasCoarseLocationPermission(context: Context): Boolean {
     val result = ContextCompat.checkSelfPermission(
-        context,
-        Manifest.permission.ACCESS_COARSE_LOCATION
+        context, Manifest.permission.ACCESS_COARSE_LOCATION
     )
     return result == PackageManager.PERMISSION_GRANTED
 }
 
 fun getLocationPermissionStatus(
     context: Context
-): LocationPermissionStatus{
-    return when{
+): LocationPermissionStatus {
+    return when {
         hasFineLocationPermission(context) -> LocationPermissionStatus.PRECISE
 
         hasCoarseLocationPermission(context) -> LocationPermissionStatus.APPROXIMATE
@@ -42,7 +40,6 @@ fun hasBackgroundLocationPermission(context: Context): Boolean {
     }
 
     return ContextCompat.checkSelfPermission(
-        context,
-        Manifest.permission.ACCESS_BACKGROUND_LOCATION
+        context, Manifest.permission.ACCESS_BACKGROUND_LOCATION
     ) == PackageManager.PERMISSION_GRANTED
 }

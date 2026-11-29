@@ -16,16 +16,10 @@ object GeofenceNotificationHelper {
     private const val CHANNEL_ID = "geofence_events"
 
     fun showNotification(
-        context: Context,
-        title: String,
-        message: String,
-        notificationId: Int
+        context: Context, title: String, message: String, notificationId: Int
     ) {
-        if (
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.POST_NOTIFICATIONS
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(
+                context, Manifest.permission.POST_NOTIFICATIONS
             ) != PackageManager.PERMISSION_GRANTED
         ) {
             return
@@ -34,26 +28,18 @@ object GeofenceNotificationHelper {
         createNotificationChannel(context)
 
         val notification = NotificationCompat.Builder(
-            context,
-            CHANNEL_ID
-        )
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle(title)
-            .setContentText(message)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setAutoCancel(true)
-            .build()
+            context, CHANNEL_ID
+        ).setSmallIcon(R.drawable.ic_launcher_foreground).setContentTitle(title)
+            .setContentText(message).setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true).build()
 
-        NotificationManagerCompat.from(context)
-            .notify(notificationId, notification)
+        NotificationManagerCompat.from(context).notify(notificationId, notification)
     }
 
     private fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
-                CHANNEL_ID,
-                "Geofence Events",
-                NotificationManager.IMPORTANCE_HIGH
+                CHANNEL_ID, "Geofence Events", NotificationManager.IMPORTANCE_HIGH
             )
 
             val manager = context.getSystemService(
